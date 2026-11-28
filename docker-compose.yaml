@@ -1,0 +1,22 @@
+services:
+  yapper-db:
+    image: postgres:18-alpine
+    restart: always
+    environment:
+       POSTGRES_USER: root
+       POSTGRES_PASSWORD: mysecretpassword123
+       POSTGRES_DB: yapper
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d yapper"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db_volume:/var/lib/postgresql
+    ports:
+      - "6433:5432"
+
+
+
+volumes:
+  db_volume:
