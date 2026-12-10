@@ -11,7 +11,6 @@ import {
   HttpCode,
   Post,
   UnauthorizedException,
-  Version,
 } from '@nestjs/common';
 import type { User } from '@yapper/shared';
 import {
@@ -48,8 +47,7 @@ export class AuthController {
       body.username,
       body.password,
     );
-    await this.signInService.signIn(user.id, { method: 'password' });
-    return user;
+    return this.signInService.signIn(user.id, { method: 'password' });
   }
 
   @Throttle({
@@ -67,8 +65,7 @@ export class AuthController {
     if (!user) {
       throw new UnauthorizedException('Invalid email or password');
     }
-    await this.signInService.signIn(user.id, { method: 'password' });
-    return user;
+    return await this.signInService.signIn(user.id, { method: 'password' });
   }
 
   @SkipThrottle({ account: true })
