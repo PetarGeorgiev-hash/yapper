@@ -33,7 +33,7 @@ const config = app.get<ConfigService<Env, true>>(ConfigService);
 app.enableCors({ origin: config.get('CORS_ORIGINS', { infer: true }) });
 
 const document = new DocumentBuilder()
-  .setTitle('Notes API')
+  .setTitle('Yapper API')
   .setVersion('1.0')
   .addBearerAuth()
   .addSecurityRequirements('bearer')
