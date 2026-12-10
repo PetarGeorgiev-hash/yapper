@@ -14,6 +14,7 @@ import {
   ThrottlerModule,
 } from '@nestjs/throttler';
 import { accountEmail } from './auth/helpers/account-mail.js';
+import { ChatModule } from './chat/chat.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
@@ -55,6 +56,7 @@ import { accountEmail } from './auth/helpers/account-mail.js';
       }),
     }),
     AuthModule,
+    ChatModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: StandardSchemaValidationPipe },
