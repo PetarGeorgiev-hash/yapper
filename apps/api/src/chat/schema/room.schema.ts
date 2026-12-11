@@ -1,12 +1,28 @@
-import { index, pgTable, primaryKey, text, uuid } from 'drizzle-orm/pg-core';
+import {
+  index,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
 import { at, uuidV7 } from '../../db/common.js';
 import { users } from '../../users/schema/users.schema.js';
 
-export const rooms = pgTable('rooms', {
-  id: uuidV7(),
-  name: text('name').notNull(),
-  createdAt: at('created_at').notNull().defaultNow(),
-});
+export const roomType = pgEnum('room_type', ['dm', 'group']);
+
+export const rooms = pgTable(
+  'rooms',
+  {
+    id: uuidV7(),
+    name: text('name'),
+    roomType: roomType('type').notNull(),
+    dmKey: text('dm_key'),
+    createdAt: at('created_at').notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex('room_dmkey_idx').on(table.dmKey)],
+);
 
 export const roomMembers = pgTable(
   'roomMembers',

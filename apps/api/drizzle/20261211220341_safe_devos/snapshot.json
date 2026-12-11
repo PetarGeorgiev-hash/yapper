@@ -1,0 +1,321 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f90c719c-6bcc-4536-8c4c-93c5e7449dd1",
+  "prevIds": [
+    "ea7ba36c-652c-412b-856b-ebec2fb8baa9"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "room_type"
+      ],
+      "writes": [
+        "s|enum|public.room_type",
+        "n|enum|public.room_type",
+        "e|enum|public.room_type",
+        "n|type|public.room_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "messages"
+      ],
+      "writes": [
+        "s|fk|public.messages.messages_room_id_users_id_fkey",
+        "n|fk|public.messages.messages_room_id_users_id_fkey",
+        "e|fk|public.messages.messages_room_id_users_id_fkey",
+        "n|con|public.messages.messages_room_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.messages",
+        "n|sch|public",
+        "e|col|public.messages.room_id"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "messages",
+        "messages_room_id_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.messages_room_id_id_idx",
+        "n|idx|public.messages_room_id_id_idx",
+        "e|idx|public.messages_room_id_id_idx",
+        "n|rel|public.messages_room_id_id_idx"
+      ],
+      "reads": [
+        "e|tbl|public.messages",
+        "n|sch|public",
+        "e|col|public.messages.room_id",
+        "e|col|public.messages.id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "rooms",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.rooms.type",
+        "n|col|public.rooms.type",
+        "e|col|public.rooms.type"
+      ],
+      "reads": [
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|enum|public.room_type"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "rooms",
+        "dm_key"
+      ],
+      "writes": [
+        "s|col|public.rooms.dm_key",
+        "n|col|public.rooms.dm_key",
+        "e|col|public.rooms.dm_key"
+      ],
+      "reads": [
+        "n|tbl|public.rooms",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "rooms",
+        "name"
+      ],
+      "writes": [
+        "s|colprop|public.rooms.name.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|col|public.rooms.name"
+      ],
+      "sqlHash": "cadc4ab66891ce1a"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "messages",
+        "messages_room_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.messages_room_id_idx",
+        "n|idx|public.messages_room_id_idx",
+        "e|idx|public.messages_room_id_idx",
+        "n|rel|public.messages_room_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.messages",
+        "n|sch|public",
+        "n|col|public.messages.room_id",
+        "n|col|public.messages.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "rooms",
+        "room_dmkey_idx"
+      ],
+      "writes": [
+        "s|idx|public.room_dmkey_idx",
+        "n|idx|public.room_dmkey_idx",
+        "e|idx|public.room_dmkey_idx",
+        "n|rel|public.room_dmkey_idx"
+      ],
+      "reads": [
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|col|public.rooms.dm_key"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "messages"
+      ],
+      "writes": [
+        "s|fk|public.messages.messages_room_id_rooms_id_fkey",
+        "n|fk|public.messages.messages_room_id_rooms_id_fkey",
+        "e|fk|public.messages.messages_room_id_rooms_id_fkey",
+        "n|con|public.messages.messages_room_id_rooms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.messages",
+        "n|sch|public",
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|col|public.messages.room_id",
+        "n|col|public.rooms.id",
+        "e|uniqueness|public.rooms.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "room_type",
+        "values": [
+          "dm,group"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rooms",
+        "name": "type",
+        "type": "room_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rooms",
+        "name": "dm_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "messages",
+        "name": "messages_room_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "room_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rooms",
+        "name": "room_dmkey_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "dm_key",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "messages",
+        "name": "messages_room_id_rooms_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "room_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "rooms",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"messages_room_id_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"messages\",\"messages_room_id_users_id_fkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"rooms\",\"name\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

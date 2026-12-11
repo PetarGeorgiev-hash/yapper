@@ -1,0 +1,89 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a0173966-02c8-47c2-a5e6-a69dea653aff",
+  "prevIds": [
+    "f90c719c-6bcc-4536-8c4c-93c5e7449dd1"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "room_type"
+      ],
+      "writes": [
+        "s|enum|public.room_type",
+        "n|enum|public.room_type",
+        "e|enum|public.room_type",
+        "n|type|public.room_type",
+        "s|colprop|public.rooms.type.type",
+        "s|colprop|public.rooms.type.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.rooms",
+        "n|sch|public",
+        "n|col|public.rooms.type"
+      ],
+      "sqlHash": "f15500863576c98d"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "messages",
+        "messages_author_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.messages_author_id_idx",
+        "n|idx|public.messages_author_id_idx",
+        "e|idx|public.messages_author_id_idx",
+        "n|rel|public.messages_author_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.messages",
+        "n|sch|public",
+        "n|col|public.messages.author_Id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "messages",
+        "name": "messages_author_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "author_Id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"room_type\"]",
+      "set": {
+        "values": [
+          "dm",
+          "group"
+        ]
+      }
+    }
+  ]
+}
